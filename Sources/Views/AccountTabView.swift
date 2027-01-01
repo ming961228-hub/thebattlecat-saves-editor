@@ -46,7 +46,7 @@ struct AccountTabView: View {
                 }
 
                 Section("操作紀錄（最近 15 步）") {
-                    ForEach(session.history.suffix(15).reversed()) { entry in
+                    ForEach(Array(session.history.suffix(15).reversed())) { entry in
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("#\(entry.step) \(entry.label)\(entry.step == session.cursor ? "（目前）" : "")")

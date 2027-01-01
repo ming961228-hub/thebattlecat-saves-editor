@@ -23,7 +23,7 @@ struct ContentView: View {
             .navigationTitle("saves editor")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     Button {
                         showSessionDrawer = true
                     } label: {
@@ -33,7 +33,7 @@ struct ContentView: View {
                 }
 
                 if store.activeSession != nil {
-                    ToolbarItemGroup(placement: .topBarTrailing) {
+                    ToolbarItemGroup(placement: .navigationBarTrailing) {
                         Button {
                             store.undo()
                         } label: {

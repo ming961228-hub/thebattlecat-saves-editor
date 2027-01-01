@@ -82,7 +82,7 @@ struct SessionDrawerSheet: View {
             .navigationTitle("工作階段")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button("關閉") { dismiss() }
                 }
             }
