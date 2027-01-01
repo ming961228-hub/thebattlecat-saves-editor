@@ -216,8 +216,8 @@ final class PonosServerClient {
         save.passwordRefreshToken = prt
         if let acct = payload["accountCode"] as? String, !acct.isEmpty {
             save.inquiryCode = acct
-            if let ts {
-                save.energyPenaltyTimestamp = Double(ts)
+            if let timestamp {
+                save.energyPenaltyTimestamp = Double(timestamp)
             }
         }
         return password
@@ -281,7 +281,7 @@ final class PonosServerClient {
         req.setValue("Dalvik/2.1.0 (Linux; U; Android 9; SM-G955F Build/N2G48B)", forHTTPHeaderField: "user-agent")
 
         let (data, resp) = try await session.data(for: req)
-        guard let http = resp as? HTTPURLResponse,
+        guard resp is HTTPURLResponse,
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               (json["statusCode"] as? Int) == 1,
               let payload = json["payload"] as? [String: Any] else {
